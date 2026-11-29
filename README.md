@@ -57,6 +57,6 @@ Aprovechando el prefijo libre `101` en las instrucciones de 16 bits de Hack (que
 Arquitectura-de-computadores/
 ├── README.md
 ├── .gitignore
-├── docs/          # Documentación, diagramas de arquitectura y evidencias
-└── vm/            # Máquina Virtual del computador Hack Dual-CPU (Python)
+├── docs/
+└── vm/
     └── vm.py
