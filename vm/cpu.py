@@ -7,11 +7,18 @@ MASCARA_16 = 0xFFFF
 
 
 class CPU:
-    """CPU Hack que usa una ROM y una RAM recibidas desde afuera."""
+    """CPU Hack que usa una ROM y una RAM recibidas desde afuera.
 
-    def __init__(self, rom: ROM, ram: RAM) -> None:
+    id_cpu y activa son para la máquina con dos CPUs: la CPU no consulta
+    'activa' al ejecutar, eso lo decide quien la maneja (la Maquina).
+    """
+
+    def __init__(self, rom: ROM, ram: RAM, id_cpu: int = 0,
+                 activa: bool = True) -> None:
         self.rom = rom
         self.ram = ram
+        self.id = id_cpu
+        self.activa = activa
         self.A = 0
         self.D = 0
         self.PC = 0

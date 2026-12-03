@@ -22,3 +22,12 @@ def volcar_ram(ram: RAM, desde: int, hasta: int) -> str:
         trozo = " ".join(f"{v:5d}" for v in valores[i:i + 8])
         filas.append(f"RAM[{desde + i:5d}]: {trozo}")
     return "\n".join(filas)
+
+
+def linea_traza_maquina(maquina) -> str:
+    """Una línea con el tick y el estado de CADA CPU (o '(detenida)')."""
+    partes = [f"tick={maquina.ticks:05d}"]
+    for cpu in maquina.cpus:
+        estado = linea_traza(cpu) if cpu.activa else "(detenida)"
+        partes.append(f"CPU{cpu.id} {estado}")
+    return " | ".join(partes)
