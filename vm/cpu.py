@@ -1,9 +1,14 @@
 """CPU Hack: registros A, D, PC y ciclo de ejecución de una instrucción."""
 from alu import alu
-from decodificador import decodificar, debe_saltar
+from decodificador import (decodificar, debe_saltar, CPU1_START, CPU_STOP,
+                           D_CPUID)
 from memoria import ROM, RAM
 
 MASCARA_16 = 0xFFFF
+
+
+class InstruccionInvalida(Exception):
+    """Instrucción especial desconocida o usada en un contexto no permitido."""
 
 
 class CPU:
@@ -14,7 +19,10 @@ class CPU:
     """
 
     def __init__(self, rom: ROM, ram: RAM, id_cpu: int = 0,
-                 activa: bool = True) -> None:
+                 activa: bool = True, arrancar_cpu1=None) -> None:
+        # arrancar_cpu1(pc): función que entrega la Maquina para que
+        # CPU1_START pueda activar la CPU 1 (la CPU no conoce a la otra).
+        self.arrancar_cpu1 = arrancar_cpu1
         self.rom = rom
         self.ram = ram
         self.id = id_cpu
@@ -28,10 +36,8 @@ class CPU:
         instr = self.decodificar_actual()
 
         if instr.es_especial:
-            raise NotImplementedError(
-                f"Instrucción especial 0b{instr.crudo:016b} en PC={self.PC}: "
-                "CPU1_START, CPU_STOP y D=CPUID se implementan en el paso 4."
-            )
+            self._ejecutar_especial(instr)
+            return
 
         if instr.es_a:
             self.A = instr.valor
@@ -55,6 +61,26 @@ class CPU:
             self.PC = a_antes
         else:
             self.PC = (self.PC + 1) & MASCARA_16
+
+    def _ejecutar_especial(self, instr) -> None:
+        """CPU1_START, CPU_STOP y D=CPUID (prefijo 101)."""
+        if instr.crudo == D_CPUID:
+            self.D = self.id
+        elif instr.crudo == CPU_STOP:
+            # La CPU queda detenida con el PC apuntando a esta instrucción.
+            self.activa = False
+            return
+        elif instr.crudo == CPU1_START:
+            if self.id != 0 or self.arrancar_cpu1 is None:
+                raise InstruccionInvalida(
+                    f"CPU1_START solo la puede ejecutar la CPU 0 (CPU {self.id}, "
+                    f"PC={self.PC}).")
+            self.arrancar_cpu1(self.A)  # PC de CPU 1 = A de CPU 0
+        else:
+            raise InstruccionInvalida(
+                f"Instrucción especial desconocida 0b{instr.crudo:016b} "
+                f"en PC={self.PC}.")
+        self.PC = (self.PC + 1) & MASCARA_16
 
     def decodificar_actual(self):
         """Decodifica la instrucción en ROM[PC] sin ejecutarla."""

@@ -1,0 +1,117 @@
+Programa: vm/programas/suma_paralela.hack
+Instrucciones cargadas: 58
+Ticks máximos: 500
+CPU 1 arrancada en PC: (no)
+Zonas de escritura verificadas: sí
+RAM inicial: (todo en 0)
+
+Traza (estado ANTES de cada tick; orden fijo CPU0 -> CPU1):
+tick=00000 | CPU0 PC=    0  instr=0011111111111111  A=    0  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00001 | CPU0 PC=    1  instr=1110101010001000  A=16383  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00002 | CPU0 PC=    2  instr=0000000000100011  A=16383  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00003 | CPU0 PC=    3  instr=1010000000000000  A=   35  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00004 | CPU0 PC=    4  instr=0000000000110010  A=   35  D=    0  M[A]=    0 | CPU1 PC=   35  instr=0010000001101101  A=    0  D=    0  M[A]=    0
+tick=00005 | CPU0 PC=    5  instr=1110101010001000  A=   50  D=    0  M[A]=    0 | CPU1 PC=   36  instr=1110101010001000  A= 8301  D=    0  M[A]=    0
+tick=00006 | CPU0 PC=    6  instr=0000000000000001  A=   50  D=    0  M[A]=    0 | CPU1 PC=   37  instr=0000000000000110  A= 8301  D=    0  M[A]=    0
+tick=00007 | CPU0 PC=    7  instr=1110110000010000  A=    1  D=    0  M[A]=    0 | CPU1 PC=   38  instr=1110110000010000  A=    6  D=    0  M[A]=    0
+tick=00008 | CPU0 PC=    8  instr=0000000001100100  A=    1  D=    1  M[A]=    0 | CPU1 PC=   39  instr=0010000000001000  A=    6  D=    6  M[A]=    0
+tick=00009 | CPU0 PC=    9  instr=1110001100001000  A=  100  D=    1  M[A]=    0 | CPU1 PC=   40  instr=1110001100001000  A= 8200  D=    6  M[A]=    0
+tick=00010 | CPU0 PC=   10  instr=0000000001100100  A=  100  D=    1  M[A]=    1 | CPU1 PC=   41  instr=0010000000001000  A= 8200  D=    6  M[A]=    6
+tick=00011 | CPU0 PC=   11  instr=1111110000010000  A=  100  D=    1  M[A]=    1 | CPU1 PC=   42  instr=1111110000010000  A= 8200  D=    6  M[A]=    6
+tick=00012 | CPU0 PC=   12  instr=0000000000000101  A=  100  D=    1  M[A]=    1 | CPU1 PC=   43  instr=0000000000001010  A= 8200  D=    6  M[A]=    6
+tick=00013 | CPU0 PC=   13  instr=1110010011010000  A=    5  D=    1  M[A]=    0 | CPU1 PC=   44  instr=1110010011010000  A=   10  D=    6  M[A]=    0
+tick=00014 | CPU0 PC=   14  instr=0000000000011000  A=    5  D=65532  M[A]=    0 | CPU1 PC=   45  instr=0000000000110111  A=   10  D=65532  M[A]=    0
+tick=00015 | CPU0 PC=   15  instr=1110001100000001  A=   24  D=65532  M[A]=    0 | CPU1 PC=   46  instr=1110001100000001  A=   55  D=65532  M[A]=    0
+tick=00016 | CPU0 PC=   16  instr=0000000001100100  A=   24  D=65532  M[A]=    0 | CPU1 PC=   47  instr=0010000000001000  A=   55  D=65532  M[A]=    0
+tick=00017 | CPU0 PC=   17  instr=1111110000010000  A=  100  D=65532  M[A]=    1 | CPU1 PC=   48  instr=1111110000010000  A= 8200  D=65532  M[A]=    6
+tick=00018 | CPU0 PC=   18  instr=0000000000110010  A=  100  D=    1  M[A]=    1 | CPU1 PC=   49  instr=0010000001101101  A= 8200  D=    6  M[A]=    6
+tick=00019 | CPU0 PC=   19  instr=1111000010001000  A=   50  D=    1  M[A]=    0 | CPU1 PC=   50  instr=1111000010001000  A= 8301  D=    6  M[A]=    0
+tick=00020 | CPU0 PC=   20  instr=0000000001100100  A=   50  D=    1  M[A]=    1 | CPU1 PC=   51  instr=0010000000001000  A= 8301  D=    6  M[A]=    6
+tick=00021 | CPU0 PC=   21  instr=1111110111001000  A=  100  D=    1  M[A]=    1 | CPU1 PC=   52  instr=1111110111001000  A= 8200  D=    6  M[A]=    6
+tick=00022 | CPU0 PC=   22  instr=0000000000001010  A=  100  D=    1  M[A]=    2 | CPU1 PC=   53  instr=0000000000101001  A= 8200  D=    6  M[A]=    7
+tick=00023 | CPU0 PC=   23  instr=1110101010000111  A=   10  D=    1  M[A]=    0 | CPU1 PC=   54  instr=1110101010000111  A=   41  D=    6  M[A]=    0
+tick=00024 | CPU0 PC=   10  instr=0000000001100100  A=   10  D=    1  M[A]=    0 | CPU1 PC=   41  instr=0010000000001000  A=   41  D=    6  M[A]=    0
+tick=00025 | CPU0 PC=   11  instr=1111110000010000  A=  100  D=    1  M[A]=    2 | CPU1 PC=   42  instr=1111110000010000  A= 8200  D=    6  M[A]=    7
+tick=00026 | CPU0 PC=   12  instr=0000000000000101  A=  100  D=    2  M[A]=    2 | CPU1 PC=   43  instr=0000000000001010  A= 8200  D=    7  M[A]=    7
+tick=00027 | CPU0 PC=   13  instr=1110010011010000  A=    5  D=    2  M[A]=    0 | CPU1 PC=   44  instr=1110010011010000  A=   10  D=    7  M[A]=    0
+tick=00028 | CPU0 PC=   14  instr=0000000000011000  A=    5  D=65533  M[A]=    0 | CPU1 PC=   45  instr=0000000000110111  A=   10  D=65533  M[A]=    0
+tick=00029 | CPU0 PC=   15  instr=1110001100000001  A=   24  D=65533  M[A]=    0 | CPU1 PC=   46  instr=1110001100000001  A=   55  D=65533  M[A]=    0
+tick=00030 | CPU0 PC=   16  instr=0000000001100100  A=   24  D=65533  M[A]=    0 | CPU1 PC=   47  instr=0010000000001000  A=   55  D=65533  M[A]=    0
+tick=00031 | CPU0 PC=   17  instr=1111110000010000  A=  100  D=65533  M[A]=    2 | CPU1 PC=   48  instr=1111110000010000  A= 8200  D=65533  M[A]=    7
+tick=00032 | CPU0 PC=   18  instr=0000000000110010  A=  100  D=    2  M[A]=    2 | CPU1 PC=   49  instr=0010000001101101  A= 8200  D=    7  M[A]=    7
+tick=00033 | CPU0 PC=   19  instr=1111000010001000  A=   50  D=    2  M[A]=    1 | CPU1 PC=   50  instr=1111000010001000  A= 8301  D=    7  M[A]=    6
+tick=00034 | CPU0 PC=   20  instr=0000000001100100  A=   50  D=    2  M[A]=    3 | CPU1 PC=   51  instr=0010000000001000  A= 8301  D=    7  M[A]=   13
+tick=00035 | CPU0 PC=   21  instr=1111110111001000  A=  100  D=    2  M[A]=    2 | CPU1 PC=   52  instr=1111110111001000  A= 8200  D=    7  M[A]=    7
+tick=00036 | CPU0 PC=   22  instr=0000000000001010  A=  100  D=    2  M[A]=    3 | CPU1 PC=   53  instr=0000000000101001  A= 8200  D=    7  M[A]=    8
+tick=00037 | CPU0 PC=   23  instr=1110101010000111  A=   10  D=    2  M[A]=    0 | CPU1 PC=   54  instr=1110101010000111  A=   41  D=    7  M[A]=    0
+tick=00038 | CPU0 PC=   10  instr=0000000001100100  A=   10  D=    2  M[A]=    0 | CPU1 PC=   41  instr=0010000000001000  A=   41  D=    7  M[A]=    0
+tick=00039 | CPU0 PC=   11  instr=1111110000010000  A=  100  D=    2  M[A]=    3 | CPU1 PC=   42  instr=1111110000010000  A= 8200  D=    7  M[A]=    8
+tick=00040 | CPU0 PC=   12  instr=0000000000000101  A=  100  D=    3  M[A]=    3 | CPU1 PC=   43  instr=0000000000001010  A= 8200  D=    8  M[A]=    8
+tick=00041 | CPU0 PC=   13  instr=1110010011010000  A=    5  D=    3  M[A]=    0 | CPU1 PC=   44  instr=1110010011010000  A=   10  D=    8  M[A]=    0
+tick=00042 | CPU0 PC=   14  instr=0000000000011000  A=    5  D=65534  M[A]=    0 | CPU1 PC=   45  instr=0000000000110111  A=   10  D=65534  M[A]=    0
+tick=00043 | CPU0 PC=   15  instr=1110001100000001  A=   24  D=65534  M[A]=    0 | CPU1 PC=   46  instr=1110001100000001  A=   55  D=65534  M[A]=    0
+tick=00044 | CPU0 PC=   16  instr=0000000001100100  A=   24  D=65534  M[A]=    0 | CPU1 PC=   47  instr=0010000000001000  A=   55  D=65534  M[A]=    0
+tick=00045 | CPU0 PC=   17  instr=1111110000010000  A=  100  D=65534  M[A]=    3 | CPU1 PC=   48  instr=1111110000010000  A= 8200  D=65534  M[A]=    8
+tick=00046 | CPU0 PC=   18  instr=0000000000110010  A=  100  D=    3  M[A]=    3 | CPU1 PC=   49  instr=0010000001101101  A= 8200  D=    8  M[A]=    8
+tick=00047 | CPU0 PC=   19  instr=1111000010001000  A=   50  D=    3  M[A]=    3 | CPU1 PC=   50  instr=1111000010001000  A= 8301  D=    8  M[A]=   13
+tick=00048 | CPU0 PC=   20  instr=0000000001100100  A=   50  D=    3  M[A]=    6 | CPU1 PC=   51  instr=0010000000001000  A= 8301  D=    8  M[A]=   21
+tick=00049 | CPU0 PC=   21  instr=1111110111001000  A=  100  D=    3  M[A]=    3 | CPU1 PC=   52  instr=1111110111001000  A= 8200  D=    8  M[A]=    8
+tick=00050 | CPU0 PC=   22  instr=0000000000001010  A=  100  D=    3  M[A]=    4 | CPU1 PC=   53  instr=0000000000101001  A= 8200  D=    8  M[A]=    9
+tick=00051 | CPU0 PC=   23  instr=1110101010000111  A=   10  D=    3  M[A]=    0 | CPU1 PC=   54  instr=1110101010000111  A=   41  D=    8  M[A]=    0
+tick=00052 | CPU0 PC=   10  instr=0000000001100100  A=   10  D=    3  M[A]=    0 | CPU1 PC=   41  instr=0010000000001000  A=   41  D=    8  M[A]=    0
+tick=00053 | CPU0 PC=   11  instr=1111110000010000  A=  100  D=    3  M[A]=    4 | CPU1 PC=   42  instr=1111110000010000  A= 8200  D=    8  M[A]=    9
+tick=00054 | CPU0 PC=   12  instr=0000000000000101  A=  100  D=    4  M[A]=    4 | CPU1 PC=   43  instr=0000000000001010  A= 8200  D=    9  M[A]=    9
+tick=00055 | CPU0 PC=   13  instr=1110010011010000  A=    5  D=    4  M[A]=    0 | CPU1 PC=   44  instr=1110010011010000  A=   10  D=    9  M[A]=    0
+tick=00056 | CPU0 PC=   14  instr=0000000000011000  A=    5  D=65535  M[A]=    0 | CPU1 PC=   45  instr=0000000000110111  A=   10  D=65535  M[A]=    0
+tick=00057 | CPU0 PC=   15  instr=1110001100000001  A=   24  D=65535  M[A]=    0 | CPU1 PC=   46  instr=1110001100000001  A=   55  D=65535  M[A]=    0
+tick=00058 | CPU0 PC=   16  instr=0000000001100100  A=   24  D=65535  M[A]=    0 | CPU1 PC=   47  instr=0010000000001000  A=   55  D=65535  M[A]=    0
+tick=00059 | CPU0 PC=   17  instr=1111110000010000  A=  100  D=65535  M[A]=    4 | CPU1 PC=   48  instr=1111110000010000  A= 8200  D=65535  M[A]=    9
+tick=00060 | CPU0 PC=   18  instr=0000000000110010  A=  100  D=    4  M[A]=    4 | CPU1 PC=   49  instr=0010000001101101  A= 8200  D=    9  M[A]=    9
+tick=00061 | CPU0 PC=   19  instr=1111000010001000  A=   50  D=    4  M[A]=    6 | CPU1 PC=   50  instr=1111000010001000  A= 8301  D=    9  M[A]=   21
+tick=00062 | CPU0 PC=   20  instr=0000000001100100  A=   50  D=    4  M[A]=   10 | CPU1 PC=   51  instr=0010000000001000  A= 8301  D=    9  M[A]=   30
+tick=00063 | CPU0 PC=   21  instr=1111110111001000  A=  100  D=    4  M[A]=    4 | CPU1 PC=   52  instr=1111110111001000  A= 8200  D=    9  M[A]=    9
+tick=00064 | CPU0 PC=   22  instr=0000000000001010  A=  100  D=    4  M[A]=    5 | CPU1 PC=   53  instr=0000000000101001  A= 8200  D=    9  M[A]=   10
+tick=00065 | CPU0 PC=   23  instr=1110101010000111  A=   10  D=    4  M[A]=    0 | CPU1 PC=   54  instr=1110101010000111  A=   41  D=    9  M[A]=    0
+tick=00066 | CPU0 PC=   10  instr=0000000001100100  A=   10  D=    4  M[A]=    0 | CPU1 PC=   41  instr=0010000000001000  A=   41  D=    9  M[A]=    0
+tick=00067 | CPU0 PC=   11  instr=1111110000010000  A=  100  D=    4  M[A]=    5 | CPU1 PC=   42  instr=1111110000010000  A= 8200  D=    9  M[A]=   10
+tick=00068 | CPU0 PC=   12  instr=0000000000000101  A=  100  D=    5  M[A]=    5 | CPU1 PC=   43  instr=0000000000001010  A= 8200  D=   10  M[A]=   10
+tick=00069 | CPU0 PC=   13  instr=1110010011010000  A=    5  D=    5  M[A]=    0 | CPU1 PC=   44  instr=1110010011010000  A=   10  D=   10  M[A]=    0
+tick=00070 | CPU0 PC=   14  instr=0000000000011000  A=    5  D=    0  M[A]=    0 | CPU1 PC=   45  instr=0000000000110111  A=   10  D=    0  M[A]=    0
+tick=00071 | CPU0 PC=   15  instr=1110001100000001  A=   24  D=    0  M[A]=    0 | CPU1 PC=   46  instr=1110001100000001  A=   55  D=    0  M[A]=    0
+tick=00072 | CPU0 PC=   16  instr=0000000001100100  A=   24  D=    0  M[A]=    0 | CPU1 PC=   47  instr=0010000000001000  A=   55  D=    0  M[A]=    0
+tick=00073 | CPU0 PC=   17  instr=1111110000010000  A=  100  D=    0  M[A]=    5 | CPU1 PC=   48  instr=1111110000010000  A= 8200  D=    0  M[A]=   10
+tick=00074 | CPU0 PC=   18  instr=0000000000110010  A=  100  D=    5  M[A]=    5 | CPU1 PC=   49  instr=0010000001101101  A= 8200  D=   10  M[A]=   10
+tick=00075 | CPU0 PC=   19  instr=1111000010001000  A=   50  D=    5  M[A]=   10 | CPU1 PC=   50  instr=1111000010001000  A= 8301  D=   10  M[A]=   30
+tick=00076 | CPU0 PC=   20  instr=0000000001100100  A=   50  D=    5  M[A]=   15 | CPU1 PC=   51  instr=0010000000001000  A= 8301  D=   10  M[A]=   40
+tick=00077 | CPU0 PC=   21  instr=1111110111001000  A=  100  D=    5  M[A]=    5 | CPU1 PC=   52  instr=1111110111001000  A= 8200  D=   10  M[A]=   10
+tick=00078 | CPU0 PC=   22  instr=0000000000001010  A=  100  D=    5  M[A]=    6 | CPU1 PC=   53  instr=0000000000101001  A= 8200  D=   10  M[A]=   11
+tick=00079 | CPU0 PC=   23  instr=1110101010000111  A=   10  D=    5  M[A]=    0 | CPU1 PC=   54  instr=1110101010000111  A=   41  D=   10  M[A]=    0
+tick=00080 | CPU0 PC=   10  instr=0000000001100100  A=   10  D=    5  M[A]=    0 | CPU1 PC=   41  instr=0010000000001000  A=   41  D=   10  M[A]=    0
+tick=00081 | CPU0 PC=   11  instr=1111110000010000  A=  100  D=    5  M[A]=    6 | CPU1 PC=   42  instr=1111110000010000  A= 8200  D=   10  M[A]=   11
+tick=00082 | CPU0 PC=   12  instr=0000000000000101  A=  100  D=    6  M[A]=    6 | CPU1 PC=   43  instr=0000000000001010  A= 8200  D=   11  M[A]=   11
+tick=00083 | CPU0 PC=   13  instr=1110010011010000  A=    5  D=    6  M[A]=    0 | CPU1 PC=   44  instr=1110010011010000  A=   10  D=   11  M[A]=    0
+tick=00084 | CPU0 PC=   14  instr=0000000000011000  A=    5  D=    1  M[A]=    0 | CPU1 PC=   45  instr=0000000000110111  A=   10  D=    1  M[A]=    0
+tick=00085 | CPU0 PC=   15  instr=1110001100000001  A=   24  D=    1  M[A]=    0 | CPU1 PC=   46  instr=1110001100000001  A=   55  D=    1  M[A]=    0
+tick=00086 | CPU0 PC=   24  instr=0011111111111111  A=   24  D=    1  M[A]=    0 | CPU1 PC=   55  instr=0011111111111111  A=   55  D=    1  M[A]=    0
+tick=00087 | CPU0 PC=   25  instr=1111110000010000  A=16383  D=    1  M[A]=    0 | CPU1 PC=   56  instr=1110111111001000  A=16383  D=    1  M[A]=    0
+tick=00088 | CPU0 PC=   26  instr=0000000000011000  A=16383  D=    0  M[A]=    1 | CPU1 PC=   57  instr=1010000000000001  A=16383  D=    1  M[A]=    1
+tick=00089 | CPU0 PC=   27  instr=1110001100000010  A=   24  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00090 | CPU0 PC=   24  instr=0011111111111111  A=   24  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00091 | CPU0 PC=   25  instr=1111110000010000  A=16383  D=    0  M[A]=    1 | CPU1 (detenida)
+tick=00092 | CPU0 PC=   26  instr=0000000000011000  A=16383  D=    1  M[A]=    1 | CPU1 (detenida)
+tick=00093 | CPU0 PC=   27  instr=1110001100000010  A=   24  D=    1  M[A]=    0 | CPU1 (detenida)
+tick=00094 | CPU0 PC=   28  instr=0000000000110010  A=   24  D=    1  M[A]=    0 | CPU1 (detenida)
+tick=00095 | CPU0 PC=   29  instr=1111110000010000  A=   50  D=    1  M[A]=   15 | CPU1 (detenida)
+tick=00096 | CPU0 PC=   30  instr=0010000001101101  A=   50  D=   15  M[A]=   15 | CPU1 (detenida)
+tick=00097 | CPU0 PC=   31  instr=1111000010010000  A= 8301  D=   15  M[A]=   40 | CPU1 (detenida)
+tick=00098 | CPU0 PC=   32  instr=0000000000110100  A= 8301  D=   55  M[A]=   40 | CPU1 (detenida)
+tick=00099 | CPU0 PC=   33  instr=1110001100001000  A=   52  D=   55  M[A]=    0 | CPU1 (detenida)
+tick=00100 | CPU0 PC=   34  instr=1010000000000001  A=   52  D=   55  M[A]=   55 | CPU1 (detenida)
+
+Ticks ejecutados: 101
+Ninguna CPU activa: la máquina terminó.
+Estado final CPU0: PC=34  A=52  D=55  activa=False
+Estado final CPU1: PC=57  A=16383  D=1  activa=False
+
+Volcado de RAM [48, 56):
+RAM[   48]:     0     0    15     0    55     0     0     0

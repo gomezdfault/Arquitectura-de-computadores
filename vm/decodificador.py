@@ -2,6 +2,12 @@
 from dataclasses import dataclass
 
 
+# Instrucciones nuevas de la ISA (prefijo 101), acordadas con el subequipo A.
+CPU1_START = 0b1010000000000000  # CPU 0 activa la CPU 1 con PC = A
+CPU_STOP = 0b1010000000000001    # detiene la CPU que la ejecuta
+D_CPUID = 0b1010000000000010     # D = id de la CPU que la ejecuta
+
+
 @dataclass(frozen=True)
 class Instruccion:
     """Instrucción Hack ya separada en sus campos."""

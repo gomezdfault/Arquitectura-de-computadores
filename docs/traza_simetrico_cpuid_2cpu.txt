@@ -1,0 +1,36 @@
+Programa: vm/programas/simetrico_cpuid.hack
+Instrucciones cargadas: 23
+Ticks máximos: 500
+CPU 1 arrancada en PC: (no)
+Zonas de escritura verificadas: sí
+RAM inicial: (todo en 0)
+
+Traza (estado ANTES de cada tick; orden fijo CPU0 -> CPU1):
+tick=00000 | CPU0 PC=    0  instr=0011111111111111  A=    0  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00001 | CPU0 PC=    1  instr=1110101010001000  A=16383  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00002 | CPU0 PC=    2  instr=0000000000000100  A=16383  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00003 | CPU0 PC=    3  instr=1010000000000000  A=    4  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00004 | CPU0 PC=    4  instr=1010000000000010  A=    4  D=    0  M[A]=    0 | CPU1 PC=    4  instr=1010000000000010  A=    0  D=    0  M[A]=    0
+tick=00005 | CPU0 PC=    5  instr=0000000000010000  A=    4  D=    0  M[A]=    0 | CPU1 PC=    5  instr=0000000000010000  A=    0  D=    1  M[A]=    0
+tick=00006 | CPU0 PC=    6  instr=1110001100000101  A=   16  D=    0  M[A]=    0 | CPU1 PC=    6  instr=1110001100000101  A=   16  D=    1  M[A]=    0
+tick=00007 | CPU0 PC=    7  instr=0000000001101111  A=   16  D=    0  M[A]=    0 | CPU1 PC=   16  instr=0000000011011110  A=   16  D=    1  M[A]=    0
+tick=00008 | CPU0 PC=    8  instr=1110110000010000  A=  111  D=    0  M[A]=    0 | CPU1 PC=   17  instr=1110110000010000  A=  222  D=    1  M[A]=    0
+tick=00009 | CPU0 PC=    9  instr=0000000011001000  A=  111  D=  111  M[A]=    0 | CPU1 PC=   18  instr=0010000001101100  A=  222  D=  222  M[A]=    0
+tick=00010 | CPU0 PC=   10  instr=1110001100001000  A=  200  D=  111  M[A]=    0 | CPU1 PC=   19  instr=1110001100001000  A= 8300  D=  222  M[A]=    0
+tick=00011 | CPU0 PC=   11  instr=0011111111111111  A=  200  D=  111  M[A]=  111 | CPU1 PC=   20  instr=0011111111111111  A= 8300  D=  222  M[A]=  222
+tick=00012 | CPU0 PC=   12  instr=1111110000010000  A=16383  D=  111  M[A]=    0 | CPU1 PC=   21  instr=1110111111001000  A=16383  D=  222  M[A]=    0
+tick=00013 | CPU0 PC=   13  instr=0000000000001011  A=16383  D=    0  M[A]=    1 | CPU1 PC=   22  instr=1010000000000001  A=16383  D=  222  M[A]=    1
+tick=00014 | CPU0 PC=   14  instr=1110001100000010  A=   11  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00015 | CPU0 PC=   11  instr=0011111111111111  A=   11  D=    0  M[A]=    0 | CPU1 (detenida)
+tick=00016 | CPU0 PC=   12  instr=1111110000010000  A=16383  D=    0  M[A]=    1 | CPU1 (detenida)
+tick=00017 | CPU0 PC=   13  instr=0000000000001011  A=16383  D=    1  M[A]=    1 | CPU1 (detenida)
+tick=00018 | CPU0 PC=   14  instr=1110001100000010  A=   11  D=    1  M[A]=    0 | CPU1 (detenida)
+tick=00019 | CPU0 PC=   15  instr=1010000000000001  A=   11  D=    1  M[A]=    0 | CPU1 (detenida)
+
+Ticks ejecutados: 20
+Ninguna CPU activa: la máquina terminó.
+Estado final CPU0: PC=15  A=11  D=1  activa=False
+Estado final CPU1: PC=22  A=16383  D=222  activa=False
+
+Volcado de RAM [8300, 8301):
+RAM[ 8300]:   222

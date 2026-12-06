@@ -1,16 +1,16 @@
 """Ejecuta un programa .hack en la CPU y guarda la traza como evidencia.
 
 Ejemplos (desde la raíz del repositorio):
-    python vm/correr_hack.py programas/Add.hack --pasos 20
-    python vm/correr_hack.py programas/Max.hack --pasos 60 --ram 0=3 --ram 1=7
-    python vm/correr_hack.py programas/Mult.hack --pasos 500 --ram 0=6 --ram 1=7 \
-        --salida docs/evidencia/traza_mult_6x7.txt
+    python vm/correr_hack.py vm/Add.hack --pasos 20
+    python vm/correr_hack.py vm/Max.hack --pasos 60 --ram 0=3 --ram 1=7
+    python vm/correr_hack.py vm/Mult.hack --pasos 500 --ram 0=6 --ram 1=7 \
+        --salida docs/traza_mult_6x7.txt
 """
 import argparse
 from pathlib import Path
 
 from cargador import cargar_hack
-from cpu import CPU
+from cpu import CPU, InstruccionInvalida
 from memoria import RAM
 from traza import linea_traza, volcar_ram
 
@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="rango de RAM a volcar al final (por defecto 0 16)")
     parser.add_argument("--salida",
                         help="archivo de la traza (por defecto "
-                             "docs/evidencia/traza_<programa>.txt)")
+                             "docs/traza_<programa>.txt)")
     args = parser.parse_args(argv)
 
     try:
@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     ruta_salida = (Path(args.salida) if args.salida else
-                   RAIZ / "docs" / "evidencia" / f"traza_{Path(args.hack).stem}.txt")
+                   RAIZ / "docs" / f"traza_{Path(args.hack).stem}.txt")
 
     cpu = CPU(rom, ram)
     ram_inicial = ", ".join(f"RAM[{d}]={v}" for d, v in args.ram) or "(todo en 0)"
@@ -78,7 +78,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             lineas.append(f"t={paso:05d}  {linea_traza(cpu)}")
             cpu.step()
-        except (IndexError, NotImplementedError) as e:
+        except (IndexError, ValueError, NotImplementedError,
+                InstruccionInvalida) as e:
             error = f"{type(e).__name__}: {e}"
             break
         ejecutados += 1

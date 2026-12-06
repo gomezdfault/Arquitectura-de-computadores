@@ -4,14 +4,15 @@ Mientras no existan las instrucciones nuevas (paso 4), CPU 1 se puede arrancar
 a mano con --cpu1-pc.
 
 Ejemplos (desde la raíz del repositorio):
-    python vm/correr_maquina.py programas/Add.hack --ticks 20
-    python vm/correr_maquina.py programas/dos_cpus.hack --ticks 50 --cpu1-pc 6 \
+    python vm/correr_maquina.py vm/Add.hack --ticks 20
+    python vm/correr_maquina.py vm/dos_cpus.hack --ticks 50 --cpu1-pc 6 \
         --volcar 8190 8196
 """
 import argparse
 from pathlib import Path
 
 from cargador import cargar_hack
+from cpu import InstruccionInvalida
 from correr_hack import RAIZ, parsear_ram
 from maquina import Maquina, ViolacionDeZona
 from memoria import RAM
@@ -34,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sin-zonas", action="store_true",
                         help="desactiva la verificación de zonas de escritura")
     parser.add_argument("--salida", help="archivo de la traza (por defecto "
-                        "docs/evidencia/traza_<programa>_2cpu.txt)")
+                        "docs/traza_<programa>_2cpu.txt)")
     args = parser.parse_args(argv)
 
     try:
@@ -53,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cpu1_pc is not None:
         maquina.arrancar_cpu1(args.cpu1_pc)
 
-    ruta_salida = (Path(args.salida) if args.salida else RAIZ / "docs" / "evidencia"
+    ruta_salida = (Path(args.salida) if args.salida else RAIZ / "docs"
                    / f"traza_{Path(args.hack).stem}_2cpu.txt")
     ram_inicial = ", ".join(f"RAM[{d}]={v}" for d, v in args.ram) or "(todo en 0)"
     lineas = [
@@ -73,7 +74,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             lineas.append(linea_traza_maquina(maquina))
             maquina.tick()
-        except (IndexError, NotImplementedError, ViolacionDeZona) as e:
+        except (IndexError, ValueError, NotImplementedError, ViolacionDeZona,
+                InstruccionInvalida) as e:
             error = f"{type(e).__name__}: {e}"
             break
 

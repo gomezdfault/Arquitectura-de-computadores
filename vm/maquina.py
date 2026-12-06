@@ -3,7 +3,7 @@
 No se usan hilos: en cada tick avanza UNA instrucción de cada CPU activa, en
 orden fijo (CPU 0 y luego CPU 1). Así los resultados son reproducibles.
 """
-from cpu import CPU
+from cpu import CPU, InstruccionInvalida
 from memoria import ROM, RAM
 
 
@@ -60,7 +60,8 @@ class Maquina:
         self.rom = rom if rom is not None else ROM()
         self.ram = ram if ram is not None else RAM()
         self.cpus = (
-            CPU(self.rom, VistaRAM(self.ram, 0, verificar_zonas), 0, True),
+            CPU(self.rom, VistaRAM(self.ram, 0, verificar_zonas), 0, True,
+                arrancar_cpu1=self._cpu1_start),
             CPU(self.rom, VistaRAM(self.ram, 1, verificar_zonas), 1, False),
         )
         self.ticks = 0
@@ -78,6 +79,13 @@ class Maquina:
         cpu = self.cpu1
         cpu.PC, cpu.A, cpu.D = pc & 0xFFFF, a & 0xFFFF, d & 0xFFFF
         cpu.activa = True
+
+    def _cpu1_start(self, pc: int) -> None:
+        """Llamado por CPU1_START (ejecutada por la CPU 0)."""
+        if self.cpu1.activa:
+            raise InstruccionInvalida(
+                "CPU1_START con la CPU 1 ya en marcha.")
+        self.arrancar_cpu1(pc)  # A = D = 0 al arrancar
 
     def hay_cpu_activa(self) -> bool:
         return any(cpu.activa for cpu in self.cpus)

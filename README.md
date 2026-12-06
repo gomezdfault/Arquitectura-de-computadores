@@ -21,7 +21,15 @@ El proyecto abarca modificaciones tanto al conjunto de instrucciones (ISA) como 
 
 Requisitos: Python 3.12
 
-PENDIENTE
+```bash
+# Máquina de 2 CPUs (desde la raíz del repositorio)
+python vm/correr_maquina.py vm/programas/suma_paralela.hack --ticks 500 --volcar 0 8
+python vm/correr_maquina.py vm/programas/simetrico_cpuid.hack --ticks 500
+
+# Una sola CPU (programas clásicos de Nand2Tetris)
+python vm/correr_hack.py vm/programas/Add.hack --pasos 20
+```
+Las trazas quedan en `docs/`.
 
 ---
 
@@ -54,9 +62,20 @@ Aprovechando el prefijo libre `101` en las instrucciones de 16 bits de Hack (que
 
 ## Estructura del Repositorio
 
+```
 Arquitectura-de-computadores/
 ├── README.md
 ├── .gitignore
-├── docs/
+├── docs/                 # informe y trazas de evidencia
 └── vm/
-    └── vm.py
+    ├── memoria.py        # ROM 32K, RAM 16K y zonas
+    ├── decodificador.py  # decodifica A, C y las 3 instrucciones nuevas
+    ├── alu.py            # ALU con las 18 combinaciones
+    ├── cpu.py            # registros A, D, PC y ejecución
+    ├── maquina.py        # 2 CPUs, ticks y verificación de zonas
+    ├── cargador.py       # lee .hack
+    ├── traza.py          # traza y volcado de RAM
+    ├── correr_hack.py    # ejecuta 1 CPU
+    ├── correr_maquina.py # ejecuta 2 CPUs
+    └── programas/        # .asm y .hack del subequipo A
+```
