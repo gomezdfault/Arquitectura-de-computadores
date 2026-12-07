@@ -30,16 +30,29 @@ class CPU:
         self.A = 0
         self.D = 0
         self.PC = 0
+        
+        # Estado visual de la ALU (para la interfaz gráfica)
+        self.alu_activa = False
+        self.alu_d_in = 0
+        self.alu_ma_in = 0
+        self.alu_fuente_y = "A"
+        self.alu_comp = 0
+        self.alu_out = 0
+        self.alu_zr = False
+        self.alu_ng = False
+        self.alu_dest = 0
 
     def step(self) -> None:
         """Ejecuta UNA instrucción: la que está en ROM[PC]."""
         instr = self.decodificar_actual()
 
         if instr.es_especial:
+            self.alu_activa = False
             self._ejecutar_especial(instr)
             return
 
         if instr.es_a:
+            self.alu_activa = False
             self.A = instr.valor
             self.PC = (self.PC + 1) & MASCARA_16
             return
@@ -49,6 +62,17 @@ class CPU:
         y = self.ram.leer(a_antes) if instr.a else a_antes
         salida, zr, ng = alu(x, y, instr.comp)
         salida &= MASCARA_16
+        
+        # --- guardar estado de la ALU para la GUI ---
+        self.alu_activa = True
+        self.alu_d_in = x
+        self.alu_ma_in = y
+        self.alu_fuente_y = "M" if instr.a else "A"
+        self.alu_comp = instr.comp
+        self.alu_out = salida
+        self.alu_zr = zr
+        self.alu_ng = ng
+        self.alu_dest = instr.dest
 
         if instr.dest & 0b001:  # M (se escribe en la dirección A anterior)
             self.ram.escribir(a_antes, salida)
