@@ -72,6 +72,12 @@ Arquitectura-de-computadores/
 ├── README.md
 ├── .gitignore
 ├── docs/                                # informe y trazas de evidencia
+├── Ensamblador/                         # ensamblador personalizado (Subequipo A)
+│   ├── main.py                          # traductor de ensamblador (.asm) a binario (.hack)
+│   ├── tablas_codigo.py                 # tablas de símbolos, comp, dest, jump y NUEVAS_ISA
+│   └── programas/                       # código fuente en ensamblador extendido
+│       ├── simetrico_cpuid.asm          # código ensamblador prueba CPUID
+│       └── suma_pararela.asm            # código ensamblador suma en paralelo
 └── vm/
     ├── memoria.py                       # ROM 32K, RAM 16K y zonas
     ├── decodificador.py                 # decodifica A, C y las 3 instrucciones nuevas
