@@ -22,12 +22,17 @@ El proyecto abarca modificaciones tanto al conjunto de instrucciones (ISA) como 
 Requisitos: Python 3.12
 
 ```bash
-# Máquina de 2 CPUs (desde la raíz del repositorio)
-python vm/correr_maquina.py vm/programas/suma_paralela.hack --ticks 500 --volcar 0 8
+# Interfaz gráfica (GUI) del simulador Dual-CPU
+python vm/vm.py
+
+# Máquina de 2 CPUs por consola (desde la raíz del repositorio)
+python vm/correr_maquina.py vm/programas/suma_paralela.hack --ticks 500 --volcar 50 54
 python vm/correr_maquina.py vm/programas/simetrico_cpuid.hack --ticks 500
 
-# Una sola CPU (programas clásicos de Nand2Tetris)
-python vm/correr_hack.py vm/programas/Add.hack --pasos 20
+# Pruebas unitarias en una sola CPU (programas clásicos de Nand2Tetris)
+python vm/correr_hack.py vm/programas/hacks_pruebas_unitarias/Add.hack --pasos 20
+python vm/correr_hack.py vm/programas/hacks_pruebas_unitarias/Max.hack --pasos 60 --ram 0=3 --ram 1=7
+python vm/correr_hack.py vm/programas/hacks_pruebas_unitarias/Mult.hack --pasos 500 --ram 0=6 --ram 1=7
 ```
 Las trazas quedan en `docs/`.
 
@@ -66,16 +71,22 @@ Aprovechando el prefijo libre `101` en las instrucciones de 16 bits de Hack (que
 Arquitectura-de-computadores/
 ├── README.md
 ├── .gitignore
-├── docs/                 # informe y trazas de evidencia
+├── docs/                                # informe y trazas de evidencia
 └── vm/
-    ├── memoria.py        # ROM 32K, RAM 16K y zonas
-    ├── decodificador.py  # decodifica A, C y las 3 instrucciones nuevas
-    ├── alu.py            # ALU con las 18 combinaciones
-    ├── cpu.py            # registros A, D, PC y ejecución
-    ├── maquina.py        # 2 CPUs, ticks y verificación de zonas
-    ├── cargador.py       # lee .hack
-    ├── traza.py          # traza y volcado de RAM
-    ├── correr_hack.py    # ejecuta 1 CPU
-    ├── correr_maquina.py # ejecuta 2 CPUs
-    └── programas/        # .asm y .hack del subequipo A
+    ├── memoria.py                       # ROM 32K, RAM 16K y zonas
+    ├── decodificador.py                 # decodifica A, C y las 3 instrucciones nuevas
+    ├── alu.py                           # ALU con las 18 combinaciones
+    ├── cpu.py                           # registros A, D, PC y ejecución
+    ├── maquina.py                       # 2 CPUs, ticks y verificación de zonas
+    ├── cargador.py                      # lee .hack
+    ├── traza.py                         # traza y volcado de RAM
+    ├── correr_hack.py                   # ejecuta 1 CPU
+    ├── correr_maquina.py                # ejecuta 2 CPUs
+    ├── vm.py                            # interfaz gráfica (GUI) del simulador Dual-CPU
+    └── programas/                       # programas desarrollados por el Subequipo A
+        ├── simetrico_cpuid.asm          # código ensamblador prueba CPUID
+        ├── simetrico_cpuid.hack         # binario prueba CPUID
+        ├── suma_paralela.asm            # código ensamblador suma en paralelo
+        ├── suma_paralela.hack           # binario suma en paralelo
+        └── hacks_pruebas_unitarias/     # binarios base de validación (Add, Max, Mult, dos_cpus, Test)
 ```
